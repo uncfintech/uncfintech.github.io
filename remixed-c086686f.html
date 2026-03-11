@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNC Fintech Club</title>
+
+<!-- SEO & Open Graph -->
+<meta name="description" content="A student-run organization at UNC Chapel Hill exploring AI, blockchain, and modern finance through hands-on education and industry connections.">
+<meta property="og:title" content="UNC Fintech Club">
+<meta property="og:description" content="A student-run organization at UNC Chapel Hill exploring AI, blockchain, and modern finance through hands-on education and industry connections.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uncfintechclub.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UNC Fintech Club">
+<meta name="twitter:description" content="Where Finance Meets Technology — UNC Chapel Hill">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090c10;
+    --surface: #0e1318;
+    --surface2: #141b22;
+    --blue: #56a0d3;
+    --blue-dim: rgba(86,160,211,0.12);
+    --blue-mid: rgba(86,160,211,0.35);
+    --white: #f0f4f8;
+    --muted: #6b7f91;
+    --border: rgba(86,160,211,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Grid background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(9,12,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 5px 4px;
+  }
+
+  .logo-icon span {
+    display: block;
+    background: var(--bg);
+    border-radius: 2px;
+    width: 4px;
+  }
+  .logo-icon span:nth-child(1) { height: 8px; }
+  .logo-icon span:nth-child(2) { height: 14px; }
+  .logo-icon span:nth-child(3) { height: 10px; }
+  .logo-icon span:nth-child(4) { height: 18px; }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .logo-text span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  /* Active nav link indicator */
+  .nav-links a.active {
+    color: var(--blue);
+  }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--blue);
+  }
+
+  .nav-cta {
+    background: var(--blue);
+    color: var(--bg) !important;
+    padding: 7px 18px;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: var(--bg) !important; }
+  .nav-cta.active::after { display: none; }
+
+  /* ── Hamburger (mobile) ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 110;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    height: 1.5px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile menu overlay */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(9,12,16,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    padding: 24px 5vw 32px;
+    flex-direction: column;
+    gap: 4px;
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .mobile-menu a {
+    text-decoration: none;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--blue); }
+
+  .mobile-menu .mobile-cta {
+    margin-top: 16px;
+    background: var(--blue);
+    color: var(--bg) !important;
+    padding: 14px 20px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-align: center;
+    display: block;
+    border-bottom: none !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5vw 80px;
+    z-index: 1;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(86,160,211,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 780px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--blue-dim);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 28px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  h1 .line2 { color: var(--blue); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 44px;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--blue);
+    color: var(--bg);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 13px 28px;
+    border-radius: 4px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 13px 28px;
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+  .hero-stats {
+    position: absolute;
+    right: 5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 130px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: var(--blue);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+
+  .ticker:hover .ticker-inner { animation-play-state: paused; }
+
+  .ticker-inner {
+    display: flex;
+    gap: 60px;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .ticker-item .dot {
+    width: 4px; height: 4px;
+    background: var(--blue);
+    border-radius: 50%;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 5vw;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--blue);
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--white); font-weight: 500; }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.3s;
+  }
+
+  .about-card:hover { border-color: var(--blue-mid); }
+
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .about-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .about-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── PILLARS ── */
+  .pillars { background: var(--surface); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .pillar {
+    background: var(--bg);
+    padding: 48px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .pillar:hover { background: var(--surface2); }
+
+  .pillar::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background 0.3s;
+  }
+
+  .pillar:hover::after { background: var(--blue); }
+
+  .pillar-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  .pillar h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .pillar p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .pillar-icon {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    font-size: 28px;
+    opacity: 0.2;
+    transition: opacity 0.3s;
+  }
+
+  .pillar:hover .pillar-icon { opacity: 0.5; }
+
+  /* ── JOIN ── */
+  .join-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+
+  .join-info h2 { margin-bottom: 16px; }
+
+  .join-info p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 9px 16px;
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .social-link:hover { border-color: var(--blue); color: var(--blue); }
+
+  .join-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .join-visual h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .join-visual p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .groupme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--blue);
+    color: var(--bg);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 6px;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-bottom: 20px;
+  }
+
+  .groupme-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .groupme-note {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 11px !important;
+    color: var(--muted) !important;
+    letter-spacing: 0.06em;
+    margin-bottom: 0 !important;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 36px 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--blue); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .join-inner { grid-template-columns: 1fr; gap: 48px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+  }
+
+  @media (max-width: 480px) {
+    .join-visual { padding: 32px 24px; }
+    .about-visual { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="UNC Fintech Club Home">
+    <div class="logo-icon" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span class="logo-text">FINTECH <span>UNC</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="https://www.instagram.com/uncfintechclub" target="_blank" rel="noopener" class="nav-cta">Join</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="menu" aria-label="Mobile navigation">
+  <a href="#about" role="menuitem">About <span>→</span></a>
+  <a href="#pillars" role="menuitem">What We Do <span>→</span></a>
+  <a href="#join" role="menuitem">Join <span>→</span></a>
+  <a href="https://www.instagram.com/uncfintechclub" target="_blank" rel="noopener" class="mobile-cta" role="menuitem">Follow on Instagram</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-tag">University of North Carolina · Chapel Hill</div>
+    <h1>
+      Where Finance<br>
+      <span class="line2">Meets Technology.</span>
+    </h1>
+    <p class="hero-sub">
+      A student-run organization exploring the intersection of AI, blockchain, and modern finance — through hands-on education and industry connections.
+    </p>
+    <div class="hero-btns">
+      <a href="https://groupme.com/join_group/112542542/bMycAhf4" class="btn-primary" target="_blank" rel="noopener">Join the Club</a>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="Club highlights">
+    <div class="stat-card">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Members</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">2026</span>
+      <span class="stat-label">Founded</span>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="ticker">
+    <div class="ticker-item"><span class="dot"></span> Artificial Intelligence</div>
+    <div class="ticker-item"><span class="dot"></span> Blockchain & Web3</div>
+    <div class="ticker-item"><span class="dot"></span> Digital Banking</div>
+    <div class="ticker-item"><span class="dot"></span> Crypto Markets</div>
+    <div class="ticker-item"><span class="dot"></span> DeFi Protocols</div>
+    <div class="ticker-item"><span class="dot"></span> Machine Learning in Finance</div>
+    <div class="ticker-item"><span class="dot"></span> Smart Contracts</div>
+    <div class="ticker-item"><span class="dot"></span> Financial Technology</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="dot"></span> Artificial Intelligence</div>
+    <div class="ticker-item"><span class="dot"></span> Blockchain & Web3</div>
+    <div class="ticker-item"><span class="dot"></span> Digital Banking</div>
+    <div class="ticker-item"><span class="dot"></span> Crypto Markets</div>
+    <div class="ticker-item"><span class="dot"></span> DeFi Protocols</div>
+    <div class="ticker-item"><span class="dot"></span> Machine Learning in Finance</div>
+    <div class="ticker-item"><span class="dot"></span> Smart Contracts</div>
+    <div class="ticker-item"><span class="dot"></span> Financial Technology</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">About Us</div>
+    <h2>Built for the next<br>generation of finance.</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        The UNC Fintech Club is a <strong>student-led organization</strong> at the University of North Carolina at Chapel Hill focused on the rapidly evolving landscape of financial technology.
+      </p>
+      <p>
+        We bring together students passionate about <strong>AI, blockchain, and digital finance</strong> — creating a community that bridges academic theory with real-world application through guest speakers, workshops, and networking opportunities.
+      </p>
+      <p>
+        Whether you're a finance major curious about crypto or a CS student interested in banking infrastructure, there's a place for you here.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="card-icon" aria-hidden="true">⚡</div>
+        <h4>Fast-Moving Field</h4>
+        <p>Stay ahead of the curve in one of the most dynamic sectors in the global economy.</p>
+      </div>
+      <div class="about-card">
+        <div class="card-icon" aria-hidden="true">🔗</div>
+        <h4>Industry Access</h4>
+        <p>Direct connections to professionals at the forefront of crypto, AI, and banking.</p>
+      </div>
+      <div class="about-card">
+        <div class="card-icon" aria-hidden="true">🎓</div>
+        <h4>Peer Learning</h4>
+        <p>Workshops, discussions, and projects run by and for UNC students.</p>
+      </div>
+      <div class="about-card">
+        <div class="card-icon" aria-hidden="true">🌐</div>
+        <h4>Real Impact</h4>
+        <p>Understand the technologies reshaping how the world moves and stores value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="join-inner">
+    <div class="join-info reveal">
+      <div class="section-label">Get Involved</div>
+      <h2>Ready to join?</h2>
+      <p>
+        Membership is open to all UNC students regardless of major or experience level. Follow us on Instagram and join our GroupMe to stay updated on upcoming events and announcements.
+      </p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/uncfintechclub" target="_blank" rel="noopener" class="social-link">
+          📸 @uncfintechclub
+        </a>
+        <a href="https://www.linkedin.com/company/unc-fintech-club" target="_blank" rel="noopener" class="social-link">
+          💼 LinkedIn
+        </a>
+      </div>
+      <a href="https://www.instagram.com/uncfintechclub" class="btn-primary" target="_blank" rel="noopener">Follow on Instagram →</a>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© <span id="footer-year"></span> UNC Fintech Club · Chapel Hill, NC</p>
+  <p>
+    <a href="https://www.instagram.com/uncfintechclub" target="_blank" rel="noopener">Instagram</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/company/unc-fintech-club" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  // ── Dynamic footer year ──
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // ── Scroll reveal (fixed stagger) ──
+  const reveals = document.querySelectorAll('.reveal');
+  let revealCounter = 0;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting && !e.target.classList.contains('visible')) {
+        const delay = revealCounter * 120;
+        revealCounter++;
+        setTimeout(() => e.target.classList.add('visible'), delay);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // ── Nav background on scroll ──
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 40
+      ? 'rgba(9,12,16,0.97)'
+      : 'rgba(9,12,16,0.85)';
+  }, { passive: true });
+
+  // ── Active nav link on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navAnchors.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sectionObs.observe(s));
+
+  // ── Mobile hamburger menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close mobile menu when a link is clicked
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !mobileMenu.contains(e.target)) {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+</body>
+</html>
